@@ -1,0 +1,62 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Calendar.spec.js >> Calendar validations
+- Location: tests\Calendar.spec.js:4:1
+
+# Error details
+
+```
+Error: page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://rahulshettyacademy.com/seleniumPractise/#/offers", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  1  | const {test,expect} = require("@playwright/test");
+  2  | 
+  3  | 
+  4  | test("Calendar validations",async({page})=>
+  5  | {
+  6  | 
+  7  |     const monthNumber = "6";
+  8  |     const date = "15";
+  9  |     const year = "2027";
+  10 |     const expectedList = [monthNumber,date,year];
+> 11 |     await page.goto("https://rahulshettyacademy.com/seleniumPractise/#/offers");
+     |                ^ Error: page.goto: Target page, context or browser has been closed
+  12 |     await page.locator(".react-date-picker__inputGroup").click();
+  13 |     await page.locator(".react-calendar__navigation__label").click();
+  14 |     await page.locator(".react-calendar__navigation__label").click();
+  15 |     await page.getByText(year).click();
+  16 |     await page.locator(".react-calendar__year-view__months__month").nth(Number(monthNumber)-1).click();
+  17 |     await page.locator("//abbr[text()='"+date+"']").click();
+  18 |     const inputs = await page.locator(".react-date-picker__inputGroup input");
+  19 |     for (let index = 0; index <inputs.length; index++)
+  20 |     {
+  21 |         const value =inputs[index].getAttribute("value");
+  22 |         expect(value).toEqual(expectedList[index]);
+  23 |     }
+  24 | 
+  25 | 
+  26 | 
+  27 | 
+  28 | 
+  29 | 
+  30 | 
+  31 | 
+  32 | 
+  33 | 
+  34 | 
+  35 | 
+  36 | 
+  37 | })
+```

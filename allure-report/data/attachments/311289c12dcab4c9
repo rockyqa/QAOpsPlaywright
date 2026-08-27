@@ -1,0 +1,75 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: NetworkTest.spec.js >> Place the order
+- Location: tests\NetworkTest.spec.js:17:1
+
+# Error details
+
+```
+TypeError: Cannot read properties of undefined (reading '0')
+```
+
+# Test source
+
+```ts
+  1  | class APiUtils
+  2  | {
+  3  | 
+  4  |     constructor(apiContext,loginPayLoad)
+  5  |     {
+  6  |         this.apiContext =apiContext; 
+  7  |         this.loginPayLoad = loginPayLoad;
+  8  |         
+  9  |     }
+  10 | 
+  11 |     async getToken()
+  12 |      {
+  13 |         const loginResponse =  await  this.apiContext.post("https://rahulshettyacademy.com/api/ecom/auth/login",
+  14 |         {
+  15 |             data:this.loginPayLoad
+  16 |          } )//200,201,
+  17 |         const loginResponseJson = await loginResponse.json();
+  18 |         const token =loginResponseJson.token;
+  19 |         console.log(token);
+  20 |         return token;
+  21 | 
+  22 |     }
+  23 | 
+  24 |     async createOrder(orderPayLoad)
+  25 |     {
+  26 |         let response = {};
+  27 |        response.token = await this.getToken();
+  28 |     const orderResponse = await this.apiContext.post("https://rahulshettyacademy.com/api/ecom/order/create-order",
+  29 |    {
+  30 |     data : orderPayLoad,
+  31 |     headers:{
+  32 |                 'Authorization' :response.token,
+  33 |                 'Content-Type'  : 'application/json'
+  34 |             },
+  35 | 
+  36 |    })
+  37 |    const orderResponseJson =await orderResponse.json();
+  38 |    console.log(orderResponseJson);
+> 39 |   const orderId = orderResponseJson.orders[0];
+     |                                           ^ TypeError: Cannot read properties of undefined (reading '0')
+  40 |    response.orderId = orderId;
+  41 | 
+  42 |    return response;
+  43 | }
+  44 | 
+  45 | 
+  46 | 
+  47 |     }
+  48 | module.exports = {APiUtils};
+  49 | 
+  50 | 
+  51 | 
+  52 | 
+  53 | 
+```
