@@ -1,0 +1,77 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: ClientAppPO.spec.ts >> @UI Client App login for ADIDAS ORIGINAL
+- Location: tests\ClientAppPO.spec.ts:11:6
+
+# Error details
+
+```
+Error: locator.click: Test ended.
+Call log:
+  - waiting for locator('[routerlink*=\'cart\']')
+
+```
+
+# Test source
+
+```ts
+  1  | import {test, expect,Locator,Page} from '@playwright/test';
+  2  | 
+  3  | export class DashboardPage
+  4  | {
+  5  | 
+  6  |     products : Locator;
+  7  |     productsText : Locator;
+  8  |     cart :Locator;
+  9  |     orders : Locator;
+  10 | 
+  11 |     page : Page;
+  12 | 
+  13 | constructor(page:Page)
+  14 | {
+  15 |     this.page = page;
+  16 |     this.products = page.locator(".card-body");
+  17 |     this.productsText = page.locator(".card-body b");
+  18 |     this.cart =  page.locator("[routerlink*='cart']");
+  19 |     this.orders = page.locator("button[routerlink*='myorders']");
+  20 | 
+  21 | }
+  22 | 
+  23 | async searchProductAddCart(productName:string)
+  24 | {
+  25 |    
+  26 |     const titles= await this.productsText.allTextContents();
+  27 |     console.log(titles);
+  28 |     const count = await this.products.count();
+  29 |     for(let i =0; i < count; ++i)
+  30 |     {
+  31 |     if(await this.products.nth(i).locator("b").textContent() === productName)
+  32 |     {
+  33 |         //add to cart
+  34 |         await this.products.nth(i).locator("text= Add To Cart").click();
+  35 |         break;
+  36 |      }
+  37 |     }
+  38 | }
+  39 | 
+  40 | async navigateToOrders()
+  41 | {
+  42 |     await this.orders.click();
+  43 | }
+  44 | 
+  45 | 
+  46 | async navigateToCart()
+  47 | {
+> 48 |     await this.cart.click();
+     |                     ^ Error: locator.click: Test ended.
+  49 | }
+  50 | 
+  51 | }
+  52 | module.exports = {DashboardPage};
+```
