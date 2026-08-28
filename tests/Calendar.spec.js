@@ -15,6 +15,8 @@ test("Calendar validations",async({page})=>
     await page.getByText(year).click();
     await page.locator(".react-calendar__year-view__months__month").nth(Number(monthNumber)-1).click();
     await page.locator("//abbr[text()='"+date+"']").click();
+    console.console.log("Git");//calender test changes in rahul_fixes 2
+    
     //calender test changes in rahul_fixes new in same branch
     const inputs = await page.locator(".react-date-picker__inputGroup input");
     for (let index = 0; index <inputs.length; index++)
